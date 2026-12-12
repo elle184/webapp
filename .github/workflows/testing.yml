@@ -8,7 +8,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Compile application
-        run: npm client
+        run: npm run client
       - name: Test application
         run: node --test dist/**/*.test.js
       - name: Done
