@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "server": "tsc-watch --noClear --onsuccess \"node dist/server.js\"",
-    "client": "webpack serve",
+    "client": "webpack --watch",
     "start": "npm-run-all --parallel server client",
     "test": "node --test --watch dist/**/*.test.js"
   },
@@ -16,8 +16,12 @@
   "devDependencies": {
     "@tsconfig/node20": "^20.1.11",
     "@types/express": "^4.17.20",
+    "npm-run-all2": "^8.0.4",
     "tsc-watch": "^6.0.4",
-    "typescript": "^5.2.2"
+    "typescript": "^5.2.2",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^5.2.7"
   },
   "dependencies": {
     "@types/node": "^20.6.1",

@@ -1,12 +1,13 @@
-import { IncomingMessage, ServerResponse } from 'http';
+import { Request, Response } from 'express';
+import { readFile } from 'fs/promises';
 
-export const readHandler = (request: IncomingMessage, response: ServerResponse) => {
-    request.setEncoding('utf-8');
-    request.on('data', (data: string) => {
-        console.log(data);
-    });
-    request.on('end', () => {
-        console.log('End: all data read');
-        response.end();
-    });
+export const readHandler = async (request: Request, response: Response) => {
+    try {
+        response.setHeader("Content-Type", "application/json");
+        response.write(await readFile("data.json"));
+    } catch (err) {
+        response.writeHead(500);
+    }
+
+    response.end();
 }
